@@ -1,0 +1,32 @@
+plugins {
+    id 'fabric-loom' version '1.8.12'
+    id 'maven-publish'
+}
+
+version = '1.2.0-fabric'
+group = 'com.mobnamehider'
+
+base { archivesName = 'MobNameHider-Fabric-1.21.1' }
+
+repositories { mavenCentral() }
+
+def minecraftVersion = '1.21.1'
+def loaderVersion = '0.16.10'
+def fabricVersion = '0.116.1+1.21.1'
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraftVersion}"
+    mappings "net.fabricmc:yarn:${minecraftVersion}+build.3:v2"
+    modImplementation "net.fabricmc:fabric-loader:${loaderVersion}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabricVersion}"
+}
+loom { mixin { defaultRefmapName = 'mobnamehider.refmap.json' } }
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+    withSourcesJar()
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }

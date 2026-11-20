@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "mobnamehider",
+  "version": "${version}",
+  "name": "Mob Name Hider",
+  "description": "Hide entity name tags using configurable text matches, with a nearby-entity picker.",
+  "authors": ["Mob Name Hider port"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": { "client": ["com.mobnamehider.MobNameHiderClient"] },
+  "mixins": ["mobnamehider.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
