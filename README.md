@@ -2,7 +2,7 @@
 
 Hides Mobs name with lots of configs.
 
-Download- 
+Download- https://github.com/HlwArtic/MobNameHider-1.21.1/releases/download/tag/MobNameHider.jar
 
 
 ### GUI commands
